@@ -1,0 +1,34 @@
+{
+  "name": "backend-course-2025-7",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev":"nodemon --exec \"node --inspect=0.0.0.0:9229 index.js -h 0.0.0.0 -p 3000 -c ./cache\"",
+    "start": "node index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kastlls/backend-course-2025-7.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kastlls/backend-course-2025-7/issues"
+  },
+  "homepage": "https://github.com/kastlls/backend-course-2025-7#readme",
+  "dependencies": {
+    "commander": "^14.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.3",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "superagent": "^10.2.3"
+  }
+}
