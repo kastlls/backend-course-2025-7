@@ -8,8 +8,28 @@ import swaggerUi from "swagger-ui-express";
 import { fileURLToPath } from "url";
 import { program } from "commander";
 import dotenv from "dotenv";
+import mysql from "mysql2";
 dotenv.config();
 
+function connectWithRetry() {
+  const connection = mysql.createConnection({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
+  });
+
+  connection.connect(err => {
+    if (err) {
+      console.log("⏳ MySQL ще не готовий, повтор через 3 секунди...");
+      setTimeout(connectWithRetry, 3000);
+    } else {
+      console.log("✅ Успішне підключення до MySQL");
+    }
+  });
+}
+
+connectWithRetry();
 // Потрібно для коректних шляхів з ES модулями
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
